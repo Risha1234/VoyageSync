@@ -38,7 +38,7 @@ function AuthForm({ mode }) {
       signup({ name: formData.name, email: formData.email, password: formData.password });
     }
 
-    navigate('/');
+    navigate('/dashboard');
   };
 
   return (

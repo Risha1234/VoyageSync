@@ -9,8 +9,8 @@ function Navbar() {
       </Link>
       <nav className="nav-links" aria-label="Primary">
         <NavLink to="/">Home</NavLink>
+        <NavLink to="/dashboard">Dashboard</NavLink>
         <NavLink to="/login">Login</NavLink>
-        <NavLink to="/signup">Signup</NavLink>
       </nav>
       <div className="auth-actions">
         <Link className="button button-small button-ghost" to="/login">

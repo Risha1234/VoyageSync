@@ -23,8 +23,13 @@ html {
 body {
   margin: 0;
   font-family: 'Inter', sans-serif;
-  background: linear-gradient(180deg, #fcfefd 0%, var(--bg) 100%);
+  background: linear-gradient(180deg, #fcfefd 0%, #f4fcfb 100%);
   color: var(--text);
+}
+
+#root {
+  min-height: 100vh;
+  background: #f4fcfb;
 }
 
 img {
@@ -52,6 +57,7 @@ textarea {
 
 .page-content {
   flex: 1;
+  background: linear-gradient(180deg, #fcfefd 0%, #f4fcfb 100%);
 }
 
 .page-shell {
@@ -420,11 +426,317 @@ p {
   color: var(--muted);
 }
 
+.app-workspace {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f4fcfb 0%, #f8fdfc 100%);
+}
+
+.workspace-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.workspace-topbar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 30px 16px;
+  border-bottom: 1px solid rgba(20, 184, 166, 0.12);
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(16px);
+}
+
+.workspace-brand-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.workspace-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.workspace-topbar h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.workspace-badge,
+.workspace-user-pill {
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.1);
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.workspace-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.workspace-link {
+  padding: 8px 10px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.workspace-link.active {
+  color: var(--text);
+  background: rgba(20, 184, 166, 0.12);
+}
+
+.workspace-content {
+  padding: 8px 30px 32px;
+}
+
+.workspace-page {
+  display: grid;
+  gap: 18px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.section-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.16rem;
+  letter-spacing: -0.02em;
+}
+
+.section-header p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.stats-grid,
+.workspace-grid,
+.booking-grid,
+.explore-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.workspace-grid.two-up,
+.booking-grid,
+.explore-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panel-card,
+.stat-card,
+.agent-card,
+.timeline-card {
+  padding: 18px;
+}
+
+.stat-card h3 {
+  margin: 6px 0 4px;
+  font-size: 1.35rem;
+}
+
+.stat-label,
+.stat-detail {
+  margin: 0;
+  color: var(--muted);
+}
+
+.accent-teal {
+  border-color: rgba(20, 184, 166, 0.18);
+}
+
+.accent-blue {
+  border-color: rgba(37, 99, 235, 0.15);
+}
+
+.accent-gold {
+  border-color: rgba(249, 115, 22, 0.16);
+}
+
+.trip-hero-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(232, 248, 245, 0.95));
+  border: 1px solid rgba(20, 184, 166, 0.14);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+}
+
+.trip-hero-copy {
+  max-width: 640px;
+}
+
+.trip-hero-copy h3 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.trip-hero-copy p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.trip-hero-side {
+  display: grid;
+  gap: 8px;
+  min-width: 180px;
+}
+
+.quick-pill {
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.08);
+  color: var(--teal);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.trip-preview,
+.timeline-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: start;
+}
+
+.trip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.trip-meta span,
+.tag {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.1);
+  color: var(--teal);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.activity-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  display: grid;
+  gap: 10px;
+}
+
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.agent-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.agent-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.planner-form-card {
+  padding: 24px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.form-block label,
+.form-grid label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.form-grid input,
+.form-grid select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(20, 184, 166, 0.16);
+  background: rgba(244, 252, 251, 0.7);
+}
+
+.empty-state {
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(244, 252, 251, 0.8);
+  color: var(--muted);
+}
+
+.timeline-list {
+  display: grid;
+  gap: 14px;
+}
+
+.timeline-card {
+  align-items: start;
+}
+
+.timeline-marker {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--blue));
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
 @media (max-width: 960px) {
   .hero,
   .split-section,
-  .three-up {
+  .three-up,
+  .stats-grid,
+  .workspace-grid.two-up,
+  .booking-grid,
+  .explore-grid,
+  .agent-grid,
+  .form-grid {
     grid-template-columns: 1fr;
+  }
+
+  .trip-hero-card {
+    flex-direction: column;
+    align-items: start;
   }
 }
 
@@ -461,5 +773,30 @@ p {
 
   .meta-grid {
     grid-template-columns: 1fr;
+  }
+
+  .workspace-topbar,
+  .workspace-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .workspace-brand-row {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .workspace-topbar {
+    padding-top: 18px;
+  }
+
+  .trip-preview,
+  .trip-hero-card {
+    flex-direction: column;
+  }
+
+  .trip-hero-side {
+    min-width: 0;
+    width: 100%;
   }
 }

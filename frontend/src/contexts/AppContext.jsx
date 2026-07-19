@@ -2,6 +2,22 @@ import { createContext, useContext, useState } from 'react';
 
 const AppContext = createContext(null);
 
+const MOCK_USER = {
+  name: 'Demo Traveler',
+  email: 'demo@voyagesync.com',
+  role: 'Traveler'
+};
+
+function buildUser(payload, fallbackName = 'Traveler') {
+  const email = payload?.email || '';
+
+  return {
+    name: payload?.name || email.split('@')[0] || fallbackName,
+    email,
+    role: 'Traveler'
+  };
+}
+
 export function useApp() {
   const context = useContext(AppContext);
 
@@ -13,22 +29,14 @@ export function useApp() {
 }
 
 function AppProvider({ children }) {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => ({ ...MOCK_USER }));
 
   const login = (payload) => {
-    setUser({
-      name: payload.name || payload.email.split('@')[0],
-      email: payload.email,
-      role: 'Traveler'
-    });
+    setUser(buildUser(payload, 'Demo Traveler'));
   };
 
   const signup = (payload) => {
-    setUser({
-      name: payload.name,
-      email: payload.email,
-      role: 'Traveler'
-    });
+    setUser(buildUser(payload, payload?.name || 'New Traveler'));
   };
 
   const logout = () => setUser(null);
