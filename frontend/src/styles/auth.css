@@ -1,0 +1,95 @@
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 23, 35, 0.48);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.auth-modal.open {
+  display: flex;
+}
+
+.auth-panel {
+  position: relative;
+  width: min(460px, 100%);
+  background: linear-gradient(145deg, #ffffff 0%, var(--teal-soft) 100%);
+  border: 1px solid rgba(20, 184, 166, 0.16);
+  border-radius: 28px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: none;
+  background: transparent;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.tab-btn {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--teal), var(--teal-deep));
+  color: white;
+  border-color: transparent;
+}
+
+.auth-screen {
+  display: none;
+}
+
+.auth-screen.active {
+  display: block;
+}
+
+.auth-screen h3 {
+  margin-bottom: 8px;
+}
+
+.auth-screen p {
+  margin-bottom: 16px;
+}
+
+.auth-form {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 7px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(20, 184, 166, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+}

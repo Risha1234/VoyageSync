@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VoyageSync — Premium Travel Planning</title>
+    <meta
+      name="description"
+      content="VoyageSync helps travelers discover destinations, plan seamless itineraries, track budgets, and manage bookings in one elegant experience."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/styles/theme.css" />
+    <link rel="stylesheet" href="src/styles/main.css" />
+    <link rel="stylesheet" href="src/styles/auth-production.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#home">
+          <span class="brand-mark">✦</span>
+          <span>VoyageSync</span>
+        </a>
+        <button class="menu-toggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#planner">Planner</a>
+          <a href="#itinerary">Itinerary</a>
+          <a href="#explore">Explore</a>
+          <a href="#budget">Budget</a>
+          <a href="#bookings">Bookings</a>
+        </nav>
+        <div class="auth-actions">
+          <button class="button button-small button-ghost" data-open-auth="login">Log in</button>
+          <button class="button button-small" data-open-auth="signup">Sign up</button>
+        </div>
+      </header>
+
+      <main id="home">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Premium travel planning, beautifully organized</p>
+            <h1>Design your next escape with clarity, style, and confidence.</h1>
+            <p class="hero-text">
+              Discover dream destinations, shape thoughtful itineraries, stay on budget,
+              and manage every reservation from one calm, elevated dashboard.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#planner">Plan a trip</a>
+              <a class="button button-ghost" href="#explore">Explore destinations</a>
+            </div>
+            <ul class="hero-highlights">
+              <li>Curated stay & dining picks</li>
+              <li>Smart budget guidance</li>
+              <li>Clear day-by-day planning</li>
+            </ul>
+          </div>
+          <div class="hero-card">
+            <img
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
+              alt="Coastal destination view"
+            />
+            <div class="hero-card-body">
+              <div>
+                <p class="label">Current trip</p>
+                <h3>Amalfi Coast Escape</h3>
+              </div>
+              <div class="meta-grid">
+                <div>
+                  <span>Duration</span>
+                  <strong>7 nights</strong>
+                </div>
+                <div>
+                  <span>Budget</span>
+                  <strong>$3,480</strong>
+                </div>
+                <div>
+                  <span>Best for</span>
+                  <strong>Sunsets & food</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Featured destinations</p>
+              <h2>Where travelers are heading next</h2>
+            </div>
+            <a href="#explore" class="text-link">Browse all</a>
+          </div>
+          <div class="card-grid three-up">
+            <article class="destination-card">
+              <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=80" alt="Kyoto streets" />
+              <div class="card-content">
+                <h3>Kyoto</h3>
+                <p>Temple mornings, garden evenings, and boutique ryokan stays.</p>
+                <span>8 nights • $2,940</span>
+              </div>
+            </article>
+            <article class="destination-card">
+              <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=800&q=80" alt="Santorini coast" />
+              <div class="card-content">
+                <h3>Santorini</h3>
+                <p>Cliffside suites, sailboat afternoons, and sea-view dinners.</p>
+                <span>6 nights • $3,180</span>
+              </div>
+            </article>
+            <article class="destination-card">
+              <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80" alt="Patagonia landscape" />
+              <div class="card-content">
+                <h3>Patagonia</h3>
+                <p>Glacier walks, remote lodges, and dramatic alpine scenery.</p>
+                <span>10 nights • $4,110</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section split-section">
+          <div>
+            <p class="eyebrow">Upcoming trips</p>
+            <h2>Moments already in your calendar</h2>
+            <div class="stack-list">
+              <article class="trip-item">
+                <div>
+                  <h3>Lisbon • 14 Jun</h3>
+                  <p>Food tour, rooftop jazz, and a riverfront stay.</p>
+                </div>
+                <span>3 days</span>
+              </article>
+              <article class="trip-item">
+                <div>
+                  <h3>Reykjavík • 02 Jul</h3>
+                  <p>Blue lagoon spa, lava fields, and a northern lights chase.</p>
+                </div>
+                <span>5 days</span>
+              </article>
+              <article class="trip-item">
+                <div>
+                  <h3>Marrakech • 20 Aug</h3>
+                  <p>Riad stay, desert camp, and artisan market mornings.</p>
+                </div>
+                <span>7 days</span>
+              </article>
+            </div>
+          </div>
+          <div class="inspiration-card">
+            <p class="eyebrow">Travel inspiration</p>
+            <h3>Slow mornings, golden hour walks, and carefully chosen stays.</h3>
+            <p>
+              Every journey is shaped around atmosphere, comfort, and the feeling of being
+              exactly where you want to be.
+            </p>
+            <div class="mini-stats">
+              <div>
+                <strong>94%</strong>
+                <span>trip satisfaction</span>
+              </div>
+              <div>
+                <strong>24/7</strong>
+                <span>travel support</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="planner" class="section planner-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Trip planner</p>
+              <h2>Tell VoyageSync what kind of trip you're dreaming of</h2>
+            </div>
+          </div>
+          <div class="planner-grid">
+            <form class="planner-form">
+              <label>
+                Destination
+                <input type="text" value="Tulum, Mexico" />
+              </label>
+              <label>
+                Travel style
+                <select>
+                  <option>Relaxed beach retreat</option>
+                  <option>Food-forward city break</option>
+                  <option>Adventure with nature</option>
+                </select>
+              </label>
+              <label>
+                Budget range
+                <input type="text" value="$2,500 - $3,500" />
+              </label>
+              <label>
+                Preferences
+                <textarea>Ocean views, boutique hotels, local restaurants, warm evenings.</textarea>
+              </label>
+              <button class="button" type="button">Generate recommendations</button>
+            </form>
+            <div class="recommendations">
+              <article class="recommendation-card">
+                <h3>Best fit recommendation</h3>
+                <p>Casa Coral boutique stay • cenote mornings • sunset dinner on the beach</p>
+              </article>
+              <article class="recommendation-card accent">
+                <h3>Smart add-ons</h3>
+                <p>Airport transfer, a 2-hour spa afternoon, and a small-group snorkel tour</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="itinerary" class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Itinerary</p>
+              <h2>A beautifully paced trip, day by day</h2>
+            </div>
+          </div>
+          <div class="timeline">
+            <article class="timeline-card">
+              <div class="timeline-badge">Day 1</div>
+              <div>
+                <h3>Arrival + waterfront dinner</h3>
+                <p>Check in at Hotel Villa Margherita and enjoy a sunset tasting menu.</p>
+              </div>
+            </article>
+            <article class="timeline-card">
+              <div class="timeline-badge">Day 2</div>
+              <div>
+                <h3>Historic center + rooftop brunch</h3>
+                <p>Walk through old town streets, then pause for espresso and pastries.</p>
+              </div>
+            </article>
+            <article class="timeline-card">
+              <div class="timeline-badge">Day 3</div>
+              <div>
+                <h3>Coastal boat day</h3>
+                <p>Private boat transfer, swim stop, and dinner at a cliffside terrace.</p>
+              </div>
+            </article>
+          </div>
+          <div class="itinerary-footer">
+            <div class="info-pill">Flights • 08:45 departure</div>
+            <div class="info-pill">Hotel • Sunset Suite</div>
+            <div class="info-pill">Weather • 27°C, clear skies</div>
+            <div class="info-pill">Restaurants • 4 reservations</div>
+          </div>
+        </section>
+
+        <section id="explore" class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Explore</p>
+              <h2>Discover the places that make a destination feel alive</h2>
+            </div>
+          </div>
+          <div class="explore-grid">
+            <div class="map-card">
+              <div class="map-halo"></div>
+              <div class="map-pin pin-one"></div>
+              <div class="map-pin pin-two"></div>
+              <div class="map-pin pin-three"></div>
+            </div>
+            <div class="explore-list">
+              <article class="explore-item">
+                <h3>Attractions</h3>
+                <p>Cliffside gardens, hidden coves, and local art studios.</p>
+              </article>
+              <article class="explore-item">
+                <h3>Restaurants</h3>
+                <p>Seasonal tasting menus, seaside cafés, and market street bites.</p>
+              </article>
+              <article class="explore-item">
+                <h3>Experiences</h3>
+                <p>Cooking classes, coastal hikes, and private photography walks.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="budget" class="section budget-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Budget</p>
+              <h2>Track every detail without losing the feeling of the trip</h2>
+            </div>
+          </div>
+          <div class="budget-grid">
+            <div class="budget-card">
+              <h3>Trip spending overview</h3>
+              <div class="budget-row"><span>Flights</span><strong>$860</strong></div>
+              <div class="budget-row"><span>Hotel</span><strong>$1,420</strong></div>
+              <div class="budget-row"><span>Dining</span><strong>$540</strong></div>
+              <div class="budget-row"><span>Activities</span><strong>$360</strong></div>
+            </div>
+            <div class="budget-card accent-card">
+              <h3>Savings suggestions</h3>
+              <ul>
+                <li>Shift one dinner to a neighborhood bistro to save $120.</li>
+                <li>Book an airport transfer together for a bundled rate.</li>
+                <li>Travel midweek for lower hotel pricing.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="bookings" class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Bookings</p>
+              <h2>Everything is organized, easy to revisit, and ready to go</h2>
+            </div>
+          </div>
+          <div class="card-grid three-up">
+            <article class="booking-card">
+              <h3>Flights</h3>
+              <p>JFK → LAX → Rome<br />Depart 07:20 • Seat 14A</p>
+            </article>
+            <article class="booking-card">
+              <h3>Hotels</h3>
+              <p>Sunset Suite • 4 nights<br />Breakfast included • Pool access</p>
+            </article>
+            <article class="booking-card">
+              <h3>Transportation</h3>
+              <p>Private transfer • Car rental • Ferry pass</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>VoyageSync © 2026 • Designed for effortless travel.</p>
+      </footer>
+    </div>
+
+    <div class="auth-experience" id="authExperience" aria-hidden="true">
+      <div class="auth-overlay" id="authOverlay"></div>
+      
+      <div class="auth-wrapper">
+        <div class="auth-top-bar">
+          <a href="#home" class="auth-brand-link" title="Back to VoyageSync">
+            <span class="auth-brand-icon">✦</span>
+            <span class="auth-brand-text">VoyageSync</span>
+          </a>
+          <button class="auth-close-btn" id="closeAuth" aria-label="Close authentication panel">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="auth-content">
+          <div class="auth-panel-wrapper">
+            <!-- Login Screen -->
+            <div class="auth-panel active" id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
+              <div class="auth-panel-inner">
+                <div class="auth-header">
+                  <h2>Welcome back</h2>
+                  <p>Continue planning your next adventure</p>
+                </div>
+
+                <form class="auth-form" id="loginForm" novalidate>
+                  <div class="form-field">
+                    <label for="loginEmail" class="form-label">Email</label>
+                    <input 
+                      id="loginEmail"
+                      type="email" 
+                      placeholder="you@example.com"
+                      class="form-input" 
+                      required 
+                      aria-required="true"
+                      aria-describedby="loginEmailError"
+                    />
+                    <span id="loginEmailError" class="form-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="loginPassword" class="form-label">Password</label>
+                    <input 
+                      id="loginPassword"
+                      type="password" 
+                      placeholder="••••••••"
+                      class="form-input" 
+                      required 
+                      aria-required="true"
+                      aria-describedby="loginPasswordError"
+                    />
+                    <span id="loginPasswordError" class="form-error" role="alert"></span>
+                  </div>
+
+                  <a href="#" class="form-forgot-link">Forgot password?</a>
+
+                  <button type="submit" class="auth-submit-btn" id="loginSubmitBtn">
+                    <span class="btn-text">Continue</span>
+                    <span class="btn-loader" aria-hidden="true"></span>
+                  </button>
+
+                  <div class="form-divider">or continue with</div>
+
+                  <button type="button" class="auth-social-btn" aria-label="Sign in with Google">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M19.6 10.2c0-.6-.1-1.2-.2-1.8H10v3.4h5.5c-.3 1.5-1.2 2.8-2.4 3.6v3h3.9c2.2-2 3.6-5.1 3.6-8.2z"/>
+                      <path d="M10 19.9c3.2 0 5.9-1 7.8-2.8l-3.9-3c-.9.6-2.1 1-3.9 1-3 0-5.5-2-6.4-4.8H2.1v3.1C3.9 18.3 6.7 19.9 10 19.9z"/>
+                      <path d="M3.6 12.3c-.4-1.3-.4-2.6 0-3.9V5.3H2.1C1.3 6.8.9 8.4.9 10s.4 3.2 1.2 4.7l1.5-3.1z"/>
+                      <path d="M10 3.9c1.8 0 3.4.6 4.6 1.8l3.5-3.5C15.9 1 13.2 0 10 0 6.7 0 3.9 1.6 2.1 4.1l1.5 3.1c.9-2.8 3.4-4.3 6.4-4.3z"/>
+                    </svg>
+                    <span>Google</span>
+                  </button>
+                </form>
+
+                <div class="auth-footer">
+                  <p>Don't have an account? <button type="button" class="auth-toggle-btn" data-switch-to="signup" aria-label="Switch to sign up form">Sign up</button></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Signup Screen -->
+            <div class="auth-panel" id="signupPanel" role="tabpanel" aria-labelledby="signupTab">
+              <div class="auth-panel-inner">
+                <div class="auth-header">
+                  <h2>Create your account</h2>
+                  <p>Join travelers discovering the world</p>
+                </div>
+
+                <form class="auth-form" id="signupForm" novalidate>
+                  <div class="form-field">
+                    <label for="signupName" class="form-label">Full name</label>
+                    <input 
+                      id="signupName"
+                      type="text" 
+                      placeholder="Avery Brooks"
+                      class="form-input" 
+                      required 
+                      aria-required="true"
+                      aria-describedby="signupNameError"
+                    />
+                    <span id="signupNameError" class="form-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="signupEmail" class="form-label">Email</label>
+                    <input 
+                      id="signupEmail"
+                      type="email" 
+                      placeholder="you@example.com"
+                      class="form-input" 
+                      required 
+                      aria-required="true"
+                      aria-describedby="signupEmailError"
+                    />
+                    <span id="signupEmailError" class="form-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="signupPassword" class="form-label">Create password</label>
+                    <input 
+                      id="signupPassword"
+                      type="password" 
+                      placeholder="Minimum 8 characters"
+                      class="form-input" 
+                      required 
+                      minlength="8"
+                      aria-required="true"
+                      aria-describedby="signupPasswordError"
+                    />
+                    <span id="signupPasswordError" class="form-error" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="signupConfirm" class="form-label">Confirm password</label>
+                    <input 
+                      id="signupConfirm"
+                      type="password" 
+                      placeholder="Re-enter password"
+                      class="form-input" 
+                      required 
+                      aria-required="true"
+                      aria-describedby="signupConfirmError"
+                    />
+                    <span id="signupConfirmError" class="form-error" role="alert"></span>
+                  </div>
+
+                  <button type="submit" class="auth-submit-btn" id="signupSubmitBtn">
+                    <span class="btn-text">Create account</span>
+                    <span class="btn-loader" aria-hidden="true"></span>
+                  </button>
+
+                  <div class="form-divider">or sign up with</div>
+
+                  <button type="button" class="auth-social-btn" aria-label="Sign up with Google">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M19.6 10.2c0-.6-.1-1.2-.2-1.8H10v3.4h5.5c-.3 1.5-1.2 2.8-2.4 3.6v3h3.9c2.2-2 3.6-5.1 3.6-8.2z"/>
+                      <path d="M10 19.9c3.2 0 5.9-1 7.8-2.8l-3.9-3c-.9.6-2.1 1-3.9 1-3 0-5.5-2-6.4-4.8H2.1v3.1C3.9 18.3 6.7 19.9 10 19.9z"/>
+                      <path d="M3.6 12.3c-.4-1.3-.4-2.6 0-3.9V5.3H2.1C1.3 6.8.9 8.4.9 10s.4 3.2 1.2 4.7l1.5-3.1z"/>
+                      <path d="M10 3.9c1.8 0 3.4.6 4.6 1.8l3.5-3.5C15.9 1 13.2 0 10 0 6.7 0 3.9 1.6 2.1 4.1l1.5 3.1c.9-2.8 3.4-4.3 6.4-4.3z"/>
+                    </svg>
+                    <span>Google</span>
+                  </button>
+                </form>
+
+                <div class="auth-footer">
+                  <p>Already a member? <button type="button" class="auth-toggle-btn" data-switch-to="login" aria-label="Switch to login form">Log in</button></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side Content (Destinations) -->
+          <div class="auth-side" role="complementary" aria-label="Featured destinations">
+            <div class="auth-destinations">
+              <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=600&q=80" alt="Santorini, Greece" />
+                <span class="destination-label">Santorini</span>
+              </div>
+              <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=600&q=80" alt="Kyoto, Japan" />
+                <span class="destination-label">Kyoto</span>
+              </div>
+              <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=600&q=80" alt="Patagonia, Argentina" />
+                <span class="destination-label">Patagonia</span>
+              </div>
+            </div>
+            <p class="auth-quote">Travel is the only thing you buy that makes you richer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="src/scripts/app.js"></script>
+    <script src="src/scripts/auth-production.js"></script>
+  </body>
+</html>
