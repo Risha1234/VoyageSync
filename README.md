@@ -1,16 +1,14 @@
-# VoyageSync Frontend
+# VoyageSync
 
-A premium frontend-only travel planning experience built with plain HTML, CSS, and JavaScript.
+VoyageSync is a premium travel platform frontend built with React, Vite, and React Router.
 
-## Project structure
-- `index.html` — main page markup for the app shell and content sections
-- `src/styles/` — stylesheet files for the visual system
-- `src/scripts/` — JavaScript logic for interactions such as the auth modal and mobile navigation
-- `package.json` — simple scripts for local preview
+## Structure
+- frontend/: React application
+- backend/: placeholder for future MERN backend work
 
-## Local preview
-Run:
+## Run frontend
 ```bash
+cd frontend
+npm install
 npm run dev
 ```
-Then open http://localhost:4173
