@@ -3,7 +3,6 @@
 
 generator client {
   provider = "prisma-client-js"
-  // Output defaults to node_modules/@prisma/client
 }
 
 datasource db {
@@ -11,28 +10,139 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// ─── User Model ───────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────
+// User Model
+// ─────────────────────────────────────────────────────────────
 
 model User {
-  id             String   @id @default(uuid())
+  id             String  @id @default(uuid())
   name           String
-  email          String   @unique
-  password       String?  // nullable to support OAuth-only accounts
+  email          String  @unique
+  password       String? // nullable for OAuth users
   profilePicture String?
-  googleId       String?  @unique
-  provider       String   @default("local") // "local" | "google"
+  googleId       String? @unique
+  provider       String  @default("local") // keep compatible with auth
 
-  // JSON blobs — stored as jsonb in PostgreSQL
+  // Keep these for now so auth doesn't break
   travelPreferences Json @default("{}")
   savedDestinations Json @default("[]")
 
-  // Preferences
   language String  @default("en")
   darkMode Boolean @default(false)
 
-  // Timestamps (managed by Prisma/DB)
+  // Relationships
+  trips Trip[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@map("users") // maps to the "users" table in the database
+  @@map("users")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Trip Model
+// ─────────────────────────────────────────────────────────────
+
+model Trip {
+  id          String  @id @default(uuid())
+  title       String
+  description String?
+
+  startDate DateTime
+  endDate   DateTime
+
+  budget   Float?
+  currency String @default("INR")
+
+  status      String @default("planning")
+  travelStyle String
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  destinations  Destination[]
+  itineraryDays ItineraryDay[]
+  expenses      Expense[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─────────────────────────────────────────────────────────────
+// Destination Model
+// ─────────────────────────────────────────────────────────────
+
+model Destination {
+  id String @id @default(uuid())
+
+  city    String
+  country String
+
+  latitude  Float?
+  longitude Float?
+
+  arrivalDate   DateTime?
+  departureDate DateTime?
+
+  visitOrder Int
+
+  tripId String
+  trip   Trip   @relation(fields: [tripId], references: [id], onDelete: Cascade)
+}
+
+// ─────────────────────────────────────────────────────────────
+// Itinerary Day Model
+// ─────────────────────────────────────────────────────────────
+
+model ItineraryDay {
+  id String @id @default(uuid())
+
+  dayNumber Int
+  date      DateTime
+
+  tripId String
+  trip   Trip   @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  activities Activity[]
+}
+
+// ─────────────────────────────────────────────────────────────
+// Activity Model
+// ─────────────────────────────────────────────────────────────
+
+model Activity {
+  id String @id @default(uuid())
+
+  title    String
+  category String
+
+  startTime DateTime?
+  endTime   DateTime?
+
+  location String?
+  notes    String?
+
+  itineraryDayId String
+  itineraryDay   ItineraryDay @relation(fields: [itineraryDayId], references: [id], onDelete: Cascade)
+}
+
+// ─────────────────────────────────────────────────────────────
+// Expense Model
+// ─────────────────────────────────────────────────────────────
+
+model Expense {
+  id String @id @default(uuid())
+
+  amount Float
+
+  currency String @default("INR")
+
+  category String
+
+  description String?
+
+  date DateTime
+
+  tripId String
+  trip   Trip   @relation(fields: [tripId], references: [id], onDelete: Cascade)
 }
