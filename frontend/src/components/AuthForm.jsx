@@ -17,7 +17,7 @@ function AuthForm({ mode }) {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     if (!formData.email.includes('@') || formData.password.length < 6) {
@@ -32,13 +32,16 @@ function AuthForm({ mode }) {
 
     setError('');
 
-    if (mode === 'login') {
-      login({ email: formData.email, password: formData.password });
-    } else {
-      signup({ name: formData.name, email: formData.email, password: formData.password });
+    try {
+      if (mode === 'login') {
+        await login({ email: formData.email, password: formData.password });
+      } else {
+        await signup({ name: formData.name, email: formData.email, password: formData.password });
+      }
+      navigate('/planner');
+    } catch (err) {
+      setError(err.message || 'Authentication failed. Please try again.');
     }
-
-    navigate('/dashboard');
   };
 
   return (
