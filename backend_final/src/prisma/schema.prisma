@@ -1,0 +1,38 @@
+// Prisma Schema — VoyageSync
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  // Output defaults to node_modules/@prisma/client
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── User Model ───────────────────────────────────────────────────────────────
+
+model User {
+  id             String   @id @default(uuid())
+  name           String
+  email          String   @unique
+  password       String?  // nullable to support OAuth-only accounts
+  profilePicture String?
+  googleId       String?  @unique
+  provider       String   @default("local") // "local" | "google"
+
+  // JSON blobs — stored as jsonb in PostgreSQL
+  travelPreferences Json @default("{}")
+  savedDestinations Json @default("[]")
+
+  // Preferences
+  language String  @default("en")
+  darkMode Boolean @default(false)
+
+  // Timestamps (managed by Prisma/DB)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users") // maps to the "users" table in the database
+}
