@@ -1,54 +1,58 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useApp } from '../contexts/AppContext';
-
-const navItems = [
-  { label: 'Dashboard', path: '/dashboard' },
-  { label: 'Planner', path: '/planner' },
-  { label: 'Itinerary', path: '/itinerary' },
-  { label: 'Explore', path: '/explore' },
-  { label: 'Bookings', path: '/bookings' },
-  { label: 'Budget', path: '/budget' },
-  { label: 'Profile', path: '/profile' }
-];
 
 function DashboardLayout() {
   const { user } = useApp();
+  const location = useLocation();
+  const currentPath = location.pathname;
+
+  const navItems = [
+    { label: 'Home', path: '/' },
+    { label: 'Trips', path: '/dashboard', isTrips: true },
+    { label: 'Planner', path: '/planner' },
+    { label: 'Explore', path: '/explore' },
+    { label: 'Profile', path: '/profile' }
+  ];
 
   return (
-    <div className="app-workspace">
-      <div className="workspace-main">
-        <header className="workspace-topbar">
-          <div className="workspace-brand-row">
-            <div className="workspace-brand">
-              <div className="brand-mark">✦</div>
-              <div>
-                <p className="eyebrow">VoyageSync workspace</p>
-                <h1>Plan your next escape with clarity</h1>
-              </div>
-            </div>
-            <div className="workspace-badge">Curated for calm travel</div>
-          </div>
+    <div className="app-shell">
+      <header className="topbar">
+        <Link className="brand" to="/">
+          <span className="brand-mark">✦</span>
+          <span>VoyageSync</span>
+        </Link>
 
-          <nav className="workspace-nav" aria-label="Workspace navigation">
-            {navItems.map((item) => (
-              <NavLink
+        <nav className="nav-links" aria-label="Dashboard navigation">
+          {navItems.map((item) => {
+            const isActive = item.isTrips
+              ? ['/dashboard', '/itinerary', '/bookings', '/budget'].includes(currentPath)
+              : currentPath === item.path;
+
+            return (
+              <Link
                 key={item.path}
                 to={item.path}
-                className={({ isActive }) => (isActive ? 'workspace-link active' : 'workspace-link')}
+                className={isActive ? 'active' : ''}
               >
                 {item.label}
-              </NavLink>
-            ))}
-          </nav>
+              </Link>
+            );
+          })}
+        </nav>
 
-          <div className="workspace-user-pill">{user?.name || 'Traveler'}</div>
-        </header>
-        <main className="workspace-content">
-          <Outlet />
-        </main>
-      </div>
+        <div className="auth-actions">
+          <Link to="/profile" className="workspace-user-pill" style={{ textDecoration: 'none' }}>
+            {user?.name || 'Traveler'}
+          </Link>
+        </div>
+      </header>
+
+      <main className="page-content page-shell">
+        <Outlet />
+      </main>
     </div>
   );
 }
 
 export default DashboardLayout;
+

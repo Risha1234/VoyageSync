@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
+import { useApp } from '../contexts/AppContext';
 import { highlights } from '../data/mockData';
 
 function HeroSection() {
+  const { user } = useApp();
+
   return (
     <section className="hero">
       <div className="hero-copy">
@@ -12,12 +15,25 @@ function HeroSection() {
           and manage every reservation from one calm, elevated dashboard.
         </p>
         <div className="hero-actions">
-          <Link className="button" to="/signup">
-            Plan a trip
-          </Link>
-          <Link className="button button-ghost" to="/login">
-            Explore destinations
-          </Link>
+          {user ? (
+            <>
+              <Link className="button" to="/planner">
+                Plan a trip
+              </Link>
+              <Link className="button button-ghost" to="/explore">
+                Explore destinations
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link className="button" to="/signup">
+                Plan a trip
+              </Link>
+              <Link className="button button-ghost" to="/login">
+                Explore destinations
+              </Link>
+            </>
+          )}
         </div>
         <ul className="hero-highlights">
           {highlights.map((item) => (
@@ -25,6 +41,7 @@ function HeroSection() {
           ))}
         </ul>
       </div>
+
       <div className="hero-card">
         <img
           src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
